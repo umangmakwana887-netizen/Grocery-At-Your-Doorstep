@@ -1,0 +1,205 @@
+/* ===== IMPORTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;700;800&display=swap');
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #E5E8DD;
+  --dark: #2a0a0a;
+  --green: #1a6b4a;
+  --cream: #ffffff;
+  --radius: 16px;
+  --gap: 12px;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+
+  /* main fix */
+  padding: 28px 40px;   /* more outer space */
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: var(--cream);
+  border-radius: 50px;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+}
+
+/* Logo as image */
+.logo {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+   text-decoration: none;      /* remove underline */
+    color: #2e7d32;             /* green color */
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: 0.2s;
+}
+
+/* hover effect */
+.nav-links a:hover {
+    color: #1b5e20;
+}
+
+.nav-links .user-icon {
+  background: #b0a89e;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: background 0.2s;
+  text-decoration: none;
+}
+
+.nav-links .user-icon:hover {
+  background: #8a8078;
+}
+
+/* ===== GRID ===== */
+.grid-container {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;   /* better proportion */
+  grid-template-rows: 300px 220px;      /* slightly bigger but balanced */
+  gap: 18px;                            /* more spacing */
+
+  max-width: 1100px;                    /* important */
+  margin: 0 auto;
+}
+
+/* ===== ITEM BASE ===== */
+.item {
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.item:hover {
+  transform: translateY(-4px) scale(1.012);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.22);
+}
+
+.item a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  /* main fix */
+  transform: scale(0.96);   /* makes content fit like your target UI */
+  transition: transform 0.4s ease;
+}
+
+.item:hover img {
+  transform: scale(1.02);
+}
+
+/* ===== BEST DEALS — large dark card, row 1 col 1 ===== */
+.best-deals {
+  grid-column: 1;
+  grid-row: 1;
+  background: #2a0a0a;
+}
+
+/* ===== EXPLORE — green card, row 1 col 2 ===== */
+.explore {
+  grid-column: 2;
+  grid-row: 1;
+  background: #1a6b4a;
+}
+
+/* ===== VEGETABLES — wide gold card, row 2 col 1 ===== */
+.vegetables {
+  grid-column: 1;
+  grid-row: 2;
+  background: #8b7d3a;
+}
+
+/* ===== COOKIES — dark card, row 2 col 2 ===== */
+.cookies {
+  grid-column: 2;
+  grid-row: 2;
+  background: #2a0a0a;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  body {
+    padding: 10px 12px;
+  }
+
+  .navbar {
+  background: var(--cream);
+  border-radius: 50px;
+  padding: 14px 28px;   /* slightly bigger */
+  margin-bottom: 26px;  /* more gap from cards */
+}
+
+  .logo {
+    height: 30px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-links a {
+    font-size: 0.62rem;
+    letter-spacing: 0.8px;
+  }
+
+  .grid-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 200px);
+  }
+
+  .best-deals,
+  .explore,
+  .vegetables,
+  .cookies {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: #020000;
+      border-top: 1px solid #e0f0e0;
+    }

@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'poppins', sans-serif;
+    background: #E5E8DD;
+    color: #222;
+    padding: 20px;
+}
+.logo {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+/* NAVBAR */
+nav {
+    background: #ffff;
+    border-radius: 40px;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: #2e7d32;
+    font-style: italic;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;      /*remove underline */
+    color: #2e7d32;             /* green color */
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: 0.2s;
+}
+
+/* hover effect */
+.nav-links a:hover {
+    color: #1b5e20;
+}
+
+/* HEADER */
+.page-header {
+    padding: 24px 32px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.page-header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.all-btn {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2e7d32;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+/* CATEGORY GRID */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 20px 32px 40px;
+}
+
+.cat-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.cat-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #2e7d32;
+    overflow: hidden;
+    border: 3px solid #c8e6c9;
+}
+
+.cat-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cat-card p {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-align: center;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    display: inline-block;
+    margin: 0 32px 40px;
+    padding: 8px 20px;
+    background: #fff;
+    color: #2e7d32;
+    border: 2px solid #2e7d32;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.back-btn:hover {
+    background: #2e7d32;
+    color: #fff;
+}

@@ -1,0 +1,186 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – Grocery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4faf4;
+      color: #333;
+    }
+
+    nav {
+      background: #fff;
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #e0f0e0;
+    }
+
+  .logo {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #555;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    nav ul li a:hover, nav ul li a.active { color: #2e7d32; }
+    .nav-icon { font-size: 22px; cursor: pointer; }
+
+    .hero {
+      background: linear-gradient(135deg, #2e7d32, #66bb6a);
+      color: #fff;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero h1 { font-size: 36px; font-weight: 600; margin-bottom: 12px; }
+
+    .hero p {
+      font-size: 16px;
+      max-width: 450px;
+      margin: 0 auto;
+      opacity: 0.9;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 36px;
+      border: 1px solid #dcedc8;
+      margin-bottom: 28px;
+    }
+
+    .box h2 {
+      font-size: 20px;
+      color: #2e7d32;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .info-list { list-style: none; }
+
+    .info-list li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 15px;
+      color: #555;
+    }
+
+    .info-list li:last-child { border-bottom: none; }
+
+    .info-list li .icon {
+      background: #e8f5e9;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .hours-grid .day { font-size: 14px; color: #777; }
+    .hours-grid .time { font-size: 14px; color: #333; font-weight: 500; }
+
+    .note {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #777;
+      line-height: 1.7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: #aaa;
+      border-top: 1px solid #e0f0e0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <img src="{% static 'img-1.jpg' %}" alt="Grocery Logo" class="logo">
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'about' %}">About Us</a></li>
+      <li><a href="{% url 'contact' %}" class="active">Contact</a></li>
+      <li><a href="{% url 'wishlist' %}">Wishlist</a></li>
+      <li><a href="{% url 'userdetails' %}" class="user-icon">👤</a></li>
+    </ul>
+
+  </nav>
+
+  <div class="hero">
+    <h1>Contact Us</h1>
+    <p>We're here to help! Reach out to us anytime.</p>
+  </div>
+
+  <div class="container">
+
+    <div class="box">
+      <h2>Get In Touch</h2>
+      <ul class="info-list">
+        <li><span class="icon">📧</span> support@grocery.com</li>
+        <li><span class="icon">📞</span> +91-XXXXXXXXXX</li>
+        <li><span class="icon">📍</span> Ahmedabad, Gujarat, India</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Support Hours</h2>
+      <div class="hours-grid">
+        <span class="day">Monday – Sunday</span>
+        <span class="time">8:00 AM – 10:00 PM</span>
+      </div>
+      <p class="note">You can also contact us through the app or website chat support. We value your feedback and continuously work to improve your shopping experience.</p>
+    </div>
+
+  </div>
+
+  <footer>© 2026 Grocery. All rights reserved.</footer>
+
+</body>
+</html>

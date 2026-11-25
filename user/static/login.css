@@ -1,0 +1,99 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: url("{% static 'img-2.jpg' %}") no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CARD */
+.login-container {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    padding: 40px 30px;
+    border-radius: 25px;
+    width: 360px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* LOGO */
+.logo img {
+    width: 120px;
+    margin-bottom: 10px;
+}
+
+/* TITLE */
+h2 {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.subtext {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2e7d32;
+    margin-bottom: 20px;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 25px;
+    border: none;
+    background: #a8c294;
+    outline: none;
+}
+
+/* PASSWORD FIELD */
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 40px;
+}
+
+.eye {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+/* LINKS */
+.links {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin: 15px 0;
+}
+
+.links a {
+    text-decoration: none;
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+/* BUTTON */
+.btn {
+    width: 100%;
+    padding: 14px;
+    background: #1b5e20;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}

@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details</title>
+    <link rel="stylesheet" href="{% static 'userdetails.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="details-card">
+    <button class="btn back-btn" onclick="goBack()">← Back</button>
+    
+    <h2>User Profile</h2>
+
+    <p><b>Name:</b> {{ user.name }}</p>
+    <p><b>Email:</b> {{ user.email }}</p>
+    <p><b>Phone:</b> {{ user.phone_no }}</p>
+    <p><b>Address:</b> {{ user.address }}</p>
+
+    <div style="margin-top: 20px;">
+        <button class="btn logout" onclick="window.location.href='{% url 'logout' %}'">
+            Logout
+        </button>
+
+        <button class="btn delete" onclick="if(confirm('Are you sure?')) window.location.href='{% url 'delete_account' %}'">
+            Delete Account
+        </button>
+    </div>
+</div>
+
+<script>
+    function goBack() { window.history.back(); }
+</script>
+</body>
+</html>

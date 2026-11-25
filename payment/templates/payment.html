@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #f4f7f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .payment-container {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            width: 350px;
+        }
+
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 0;
+            background: #e8f5e9;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        h2 {
+            margin: 15px 0;
+            color: #555;
+        }
+
+        .qr-box {
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+
+        .qr-box img {
+            width: 180px;
+            height: 180px;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0 20px;
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 12px;
+            background: #2e7d32;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .pay-btn:hover {
+            background: #1b5e20;
+        }
+
+        .pay-btn:disabled {
+            background: gray;
+            cursor: not-allowed;
+        }
+
+        #utr-box {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #e8f5e9;
+            border: 2px solid #2e7d32;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        #utr-number {
+            font-weight: bold;
+            color: #2e7d32;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="payment-container">
+
+        <div class="cart-header">
+            <button onclick="window.history.back()" class="back-btn">←</button>
+            <h1>Payment</h1>
+        </div>
+
+        <h2>Scan & Pay</h2>
+
+        <div class="qr-box">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=fake@upi&pn=Demo&am={{ order.total_amount }}" />
+        </div>
+
+        <div id="utr-box">
+            ✅ Payment Successful!<br>
+            UTR Number: <span id="utr-number"></span>
+        </div>
+
+        <form id="payment-form" action="{% url 'payment_success' order.id %}" method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="utr" id="utr-input">
+
+            <button type="button" id="pay-btn" class="pay-btn" onclick="handlePayment()">
+                Pay Now
+            </button>
+        </form>
+
+    </div>
+
+
+    <script>
+        function generateUTR() {
+            var digits = Math.floor(100000000000 + Math.random() * 900000000000);
+            return "UTR" + digits;
+        }
+
+        function handlePayment() {
+            var utr = generateUTR();
+
+            // UTR box show karo
+            document.getElementById("utr-number").innerText = utr;
+            document.getElementById("utr-box").style.display = "block";
+
+            // Hidden input mein UTR set karo
+            document.getElementById("utr-input").value = utr;
+
+            // Button disable karo
+            var btn = document.getElementById("pay-btn");
+            btn.disabled = true;
+            btn.innerText = "Processing...";
+            btn.style.background = "gray";
+
+            // 2 second baad form submit
+            setTimeout(function() {
+                document.getElementById("payment-form").submit();
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>

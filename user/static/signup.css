@@ -1,0 +1,128 @@
+html{
+    font-size: 90%; /* 🔥 makes 100% look like 80% */
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:url("{% static 'img-2.jpg' %}") no-repeat center center/cover;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* BACK ARROW */
+.back{
+    position:absolute;
+    top:20px;
+    left:20px;
+    font-size:26px;
+    font-weight:600;
+    cursor:pointer;
+    color:#1b5e20;
+    background:rgba(255,255,255,0.7);
+    padding:6px 12px;
+    border-radius:50%;
+    backdrop-filter:blur(5px);
+    transition:0.3s;
+}
+.back:hover{
+    background:#1b5e20;
+    color:white;
+}
+
+/* CARD */
+.container{
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(12px);
+    padding:30px;
+    border-radius:25px;
+    width:360px; /* 🔥 fixed scaling */
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* LOGO */
+.logo img{
+    width:110px;
+    margin-bottom:8px;
+}
+
+/* TITLE */
+h2{
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:1.5px;
+}
+
+.sub{
+    color:#2e7d32;
+    font-weight:600;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+/* INPUT */
+.input-group{
+    display:flex;
+    align-items:center;
+    background:#a8c294;
+    border-radius:25px;
+    margin:10px 0;
+    overflow:hidden;
+}
+
+.input-group label{
+    padding:10px;
+    font-size:11px;
+    font-weight:600;
+    border-right:1px solid #6b8f5d;
+    min-width:100px;
+    text-align:left;
+}
+
+.input-group input,
+.input-group textarea{
+    border:none;
+    outline:none;
+    background:transparent;
+    padding:10px;
+    flex:1;
+    font-size:13px;
+}
+
+/* PASSWORD */
+.password-box{
+    position:relative;
+}
+
+.eye{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    font-size:14px;
+}
+
+/* BUTTON */
+.btn{
+    width:100%;
+    margin-top:15px;
+    padding:13px;
+    background:#1b5e20;
+    color:#fff;
+    border:none;
+    border-radius:25px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    
+
+}

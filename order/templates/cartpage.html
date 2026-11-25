@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'cartpage.css' %}">
+</head>
+<body>
+
+    <div class="cart-wrapper">
+
+        <!-- HEADER -->
+        <div class="cart-header">
+            <button onclick="window.history.back()" class="back-btn">←</button>
+            <h1>My Cart</h1>
+        </div>
+
+        <!-- CART ITEMS -->
+        <div class="cart-grid">
+            {% if items %}
+                {% for i in items %}
+                <div class="product-card">
+                    <img src="{{ i.product.image.url }}" alt="{{ i.product.name }}">
+                    <h3>{{ i.product.name }}</h3>
+                    <div class="price-row">
+                        <span class="price">₹{{ i.product.price }} – {{ i.product.stock }}gm</span>
+                        <div class="qty-control">
+                            <a href="{% url 'increase_qty' i.id %}" class="qty-btn">+</a>
+                            <span class="qty">{{ i.quantity }}</span>
+                            <a href="{% url 'decrease_qty' i.id %}" class="qty-btn">-</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty">Your cart is empty.</p>
+            {% endif %}
+        </div>
+
+        <!-- TOTAL + CLEAR -->
+        {% if items %}
+        <div class="cart-footer">
+            <p class="total">Total: <strong>₹{{ total }}</strong></p>
+            <a href="{% url 'payment' order.id %}">
+            <button class="order-btn">Proceed to Payment 💳</button>
+            </a>
+            <a href="{% url 'clearcart' %}">
+                <button class="clear-btn">Clear Cart 🗑️</button>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

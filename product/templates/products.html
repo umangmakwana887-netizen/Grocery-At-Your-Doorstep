@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'products.css' %}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <img src="{% static 'img-1.jpg' %}" alt="Grocery Logo" class="logo">
+        <div class="nav-links">
+            <a href="{% url 'home' %}">HOME</a>
+            <a href="{% url 'about' %}">ABOUT US</a>
+            <a href="{% url 'contact' %}">CONTACT</a>
+            <a href="{% url 'wishlist' %}">WISHLIST</a>
+            <a href="{% url 'userdetails' %}">👤</a>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <h1>Categories / Products</h1>
+        <a href="{% url 'products' %}" class="all-btn">ALL</a>
+    </div>
+
+    <!-- CATEGORY ROW -->
+    <div class="category-row">
+        {% for j in c %}
+        <a href="{% url 'category_products' j.id %}" class="cat-item">
+            <div class="cat-circle">
+                <img src="{{ j.image.url }}" alt="{{ j.name }}">
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="product-grid">
+        {% for i in p %}
+        <div class="product-card">
+            <img src="{{ i.image.url }}" alt="{{ i.name }}">
+            <h2>{{ i.name }}</h2>
+            <p class="price">₹{{ i.price }} &nbsp;–&nbsp; {{ i.stock }}gm</p>
+            <p class="desc">{{ i.description }}</p>
+            <a href="{% url 'addtocart' i.id %}">
+                <button class="add-btn">Add to Cart</button>
+            </a>
+            <a href="{% url 'addtowishlist' i.id %}">
+                <button class="wish-btn">♡ Wishlist</button>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'explore.css' %}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <img src="{% static 'img-1.jpg' %}" alt="Grocery Logo" class="logo">
+        <div class="nav-links">
+            <a href="{% url 'home' %}">HOME</a>
+            <a href="{% url 'about' %}">ABOUT US</a>
+            <a href="{% url 'contact' %}">CONTACT</a>
+            <a href="{% url 'wishlist' %}">WISHLIST</a>
+            <a href="{% url 'userdetails' %}">👤</a>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <h1>Categories</h1>
+        <a href="{% url 'products' %}" class="all-btn">ALL</a>
+    </div>
+
+    <!-- CATEGORY GRID -->
+    <div class="category-grid">
+        {% for j in c %}
+        <a href="{% url 'category_products' j.id %}" class="cat-card">
+            <div class="cat-img">
+                <img src="{{ j.image.url }}" alt="{{ j.name }}">
+            </div>
+            <p>{{ j.name }}</p>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- BACK BUTTON -->
+    <button class="back-btn" onclick="window.history.back()">← Back</button>
+
+</body>
+</html>

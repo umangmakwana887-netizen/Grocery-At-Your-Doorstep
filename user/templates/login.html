@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'login.css' %}">
+    <style>
+        body{
+            background-image: url("{% static 'img-2.jpg' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+    }
+</style>
+</head>
+<body>
+    <div class="login-container">
+
+    <div class="logo">
+        <img src="{% static 'img-1.jpg' %}">
+    </div>
+
+    <h2>TO YOUR DOORSTEP</h2>
+    <div class="subtext">LOGIN OR SIGN UP</div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input type="email" name="email" placeholder="Email" required>
+
+        <!-- PASSWORD WITH EYE -->
+        <div class="password-box">
+            <input type="password" name="password" id="password" placeholder="Password" required>
+            <span class="eye" onclick="togglePassword()">👁</span>
+        </div>
+
+        <div class="links">
+            <a href="{% url 'fpass' %}">Forgot Password?</a>
+            <a href="{% url 'signup' %}">Create Account</a>
+        </div>
+
+        <button type="submit" class="btn">CONTINUE</button>
+    </form>
+
+</div>
+</body>
+
+</html>
+
+<script>
+
+function togglePassword(){
+
+    var pass = document.getElementById("password");
+
+    if(pass.type === "password"){
+        pass.type = "text";
+    }else{
+        pass.type = "password";
+    }
+}
+
+</script>

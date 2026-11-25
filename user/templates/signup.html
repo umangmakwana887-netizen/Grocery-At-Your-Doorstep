@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup Page</title>
+    <!-- Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'signup.css' %}">
+        <style>
+        body{
+            background-image: url("{% static 'img-2.jpg' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+    }
+</style>
+</head>
+    <body>
+    <script>
+        function goBack() {
+        window.history.back();
+    }
+    </script>
+    <div class="back" onclick="goBack()">←</div>
+
+<div class="container">
+
+    <div class="logo">
+        <img src="{% static 'img-1.jpg' %}">
+    </div>
+
+    <h2>TO YOUR DOORSTEP</h2>
+    <div class="sub">LOGIN OR SIGN UP</div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="input-group">
+            <label>NAME</label>
+            <input type="text" name="name" required>
+        </div>
+
+        <div class="input-group">
+            <label>MO.NUMBER</label>
+            <input type="text" name="phone_no" required>
+        </div>
+
+        <div class="input-group">
+            <label>EMAIL</label>
+            <input type="email" name="email" required>
+        </div>
+
+        <div class="input-group password-box">
+            <label>PASSWORD</label>
+            <input type="password" name="password" id="id_password" required>
+            <span class="eye" onclick="togglePassword()">👁</span>
+        </div>
+
+        <div class="input-group">
+            <label>ADDRESS</label>
+            <textarea name="address" rows="2" required></textarea>
+        </div>
+
+        <button type="submit" class="btn">CONTINUE</button>
+    </form>
+
+</div>
+</body>
+</html>
+
+<script>
+function togglePassword(){
+    var pass = document.getElementById("id_password");
+    if(pass.type === "password"){
+        pass.type = "text";
+    }else{
+        pass.type = "password";
+    }
+}
+</script>

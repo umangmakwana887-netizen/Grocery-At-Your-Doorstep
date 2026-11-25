@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="{% static 'home1.css' %}">
+    </head>
+<body>
+
+<nav class="navbar">
+    <img src="{% static 'img-1.jpg' %}" alt="Grocery Logo" class="logo">
+    <div class="nav-links">
+        <a href="{% url 'home' %}">HOME</a>
+        <a href="{% url 'about' %}">ABOUT US</a>
+        <a href="{% url 'contact' %}">CONTACT</a>
+        <a href="{% url 'wishlist' %}">WISHLIST</a>
+        <a href="{% url 'userdetails' %}" class="user-icon">👤</a>
+    </div>
+</nav>
+
+<div class="grid-container">
+    <div class="item best-deals">
+        <a href="{% url 'bestdeals' %}">
+            <img src="{% static 'img-3.jpg' %}" alt="Best Deals">
+        </a>
+    </div>
+    <div class="item explore">
+        <a href="{% url 'explore' %}">
+            <img src="{% static 'img-5.jpg' %}" alt="Explore">
+        </a>
+    </div>
+    <div class="item vegetables">
+        <a href="{% url 'category_products' 6 %}">
+            <img src="{% static 'img-4.jpg' %}" alt="Vegetables">
+        </a>
+    </div>
+    <div class="item cookies">
+        <a href="{% url 'category_products' 3 %}">
+            <img src="{% static 'img-6.jpg' %}" alt="Cookies">
+        </a>
+    </div>
+</div>
+    <footer>© 2026 Grocery. All rights reserved.</footer>
+</body>
+</html>

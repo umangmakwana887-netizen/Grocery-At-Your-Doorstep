@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'wishlist.css' %}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <img src="{% static 'img-1.jpg' %}" alt="Grocery Logo" class="logo">
+        <div class="nav-links">
+            <a href="{% url 'home' %}">HOME</a>
+            <a href="{% url 'about' %}">ABOUT US</a>
+            <a href="{% url 'contact' %}">CONTACT</a>
+            <a href="{% url 'wishlist' %}">WISHLIST</a>
+            <a href="{% url 'userdetails' %}">👤</a>
+        </div>
+    </nav>
+
+    <div class="cart-wrapper">
+
+        <div class="cart-header">
+            <button onclick="window.history.back()" class="back-btn">←</button>
+            <h1>Wishlist Items</h1>
+        </div>
+
+        <div class="cart-grid">
+            {% if items %}
+                {% for i in items %}
+                <div class="product-card">
+                    <img src="{{ i.product.image.url }}" alt="{{ i.product.name }}">
+                    <h3>{{ i.product.name }}</h3>
+                    <p class="price">₹{{ i.product.price }} – {{ i.product.stock }}gm</p>
+                    <a href="{% url 'addtocart' i.product.id %}">
+                        <button class="add-btn">Add to Cart</button>
+                    </a>
+                    <a href="{% url 'removefromwishlist' i.id %}">
+                        <button class="remove-btn">Remove ✕</button>
+                    </a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty">Your wishlist is empty.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+</html>

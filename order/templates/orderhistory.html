@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'orderhistory.css' %}">
+</head>
+<body>
+
+    <nav>
+        <img src="{% static 'img-1.jpg' %}" alt="Grocery Logo" class="logo">
+        <div class="nav-links">
+            <a href="{% url 'home'%}">HOME</a>
+            <a href="{% url 'about' %}">ABOUT US</a>
+            <a href="{% url 'contact' %}">CONTACT</a>
+            <a href="{% url 'wishlist' %}">WISHLIST</a>
+            <a href="{% url 'userdetails' %}">👤</a>
+        </div>
+    </nav>
+
+    <div class="wrapper">
+        <div class="page-header">
+            <button onclick="window.history.back()" class="back-btn">←</button>
+            <h1>My Orders</h1>
+        </div>
+
+        {% if orders %}
+            {% for order in orders %}
+            <div class="order-card">
+                <div class="order-top">
+                    <span class="order-id">Order</span>
+                    <span class="status {{ order.order_status|lower }}">{{ order.order_status }}</span>
+                </div>
+                <p class="date">📅 {{ order.order_date|date:"d M Y, h:i A" }}</p>
+                {% if order.utr %}
+                <p class="utr">🔖 UTR: <strong>{{ order.utr }}</strong></p>
+                {% endif %}
+                <div class="order-items">
+                    {% for item in order.items.all %}
+                    <div class="item-row">
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                        <div>
+                            <p class="item-name">{{ item.product.name }}</p>
+                            <p class="item-price">₹{{ item.price }} x {{ item.quantity }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <p class="total">Total: <strong>₹{{ order.total_amount }}</strong></p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty">No orders yet!</p>
+        {% endif %}
+    </div>
+</body>
+</html>

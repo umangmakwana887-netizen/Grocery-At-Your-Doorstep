@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Deals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'bestdeals.css' %}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <img src="{% static 'img-1.jpg' %}" alt="Grocery Logo" class="logo">
+        <div class="nav-links">
+            <a href="{% url 'home' %}">HOME</a>
+            <a href="{% url 'about' %}">ABOUT US</a>
+            <a href="{% url 'contact' %}">CONTACT</a>
+            <a href="{% url 'wishlist' %}">WISHLIST</a>
+            <a href="{% url 'userdetails' %}">👤</a>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <h1>Best Deals</h1>
+        <a href="{% url 'products' %}" class="all-btn">ALL</a>
+    </div>
+
+    <!-- CATEGORY ROW -->
+    <div class="category-row">
+        {% for j in c %}
+        <a href="{% url 'category_products' j.id %}" class="cat-item">
+            <div class="cat-circle">
+                <img src="{{ j.image.url }}" alt="{{ j.name }}">
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="product-grid">
+        {% for i in deals %}
+        <div class="product-card">
+        <img src="{{ i.product.image.url }}" alt="{{ i.product.name }}">
+            <h2>{{ i.product.name }}</h2>
+            <p class="price">₹{{ i.product.price }} &nbsp;–&nbsp; {{ i.product.stock }}gm</p>
+            <p class="desc">{{ i.product.description }}</p>
+            <a href="{% url 'addtocart' i.product.id %}">
+                <button class="add-btn">Add to Cart</button>
+            </a>
+            <a href="{% url 'addtowishlist' i.product.id  %}">
+                <button class="wish-btn">♡ Wishlist</button>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

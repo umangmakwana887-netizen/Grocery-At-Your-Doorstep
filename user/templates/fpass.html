@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password Page</title>
+    <!-- Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'fpass.css' %}">
+        <style>
+        body{
+            background-image: url("{% static 'img-2.jpg' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+    }
+</style>
+</head>
+<body>
+    <script>
+        function goBack() {
+        window.history.back();
+    }
+    </script>
+<body>
+    <div class="main-overlay">
+        <div class="glass-card">
+            <!-- Back Button -->
+            <button class="back-arrow" onclick="goBack()">←</button>
+
+            <!-- Logo Section -->
+            <div class="header">
+                <img src="{% static 'img-1.jpg' %}" alt="Logo" class="logo">
+                <h2>TO YOUR DOORSTEP</h2>
+                <p class="subtitle">FORGOT PASSWORD</p>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                
+                {% if step == 1 %}
+                    <div class="input-wrapper">
+                        <label>PHONE NUMBER</label>
+                        <input type="text" name="phone_no" required>
+                    </div>
+                {% elif step == 2 %}
+                    <div class="input-wrapper">
+                        <label>ENTER OTP</label>
+                        <input type="text" name="otp" required>
+                    </div>
+                {% elif step == 3 %}
+                    <div class="input-wrapper">
+                        <label>NEW PASSWORD</label>
+                        <input type="password" name="password" id="password" required>
+                        <span class="eye-icon" onclick="togglePassword()">👁</span>
+                    </div>
+                    
+                    <div class="rules">
+                        <p>Password must contain:</p>
+                        <ul>
+                            <li>At least 8 characters</li>
+                            <li>1 uppercase & 1 lowercase letter</li>
+                            <li>1 special character</li>
+                        </ul>
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="continue-btn">CONTINUE</button>
+            </form>
+
+            {% if error %}
+                <p class="error-msg">{{error}}</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</body>
+</html>
+
+<script>
+
+function togglePassword(){
+
+    var pass = document.getElementById("password");
+
+    if(pass.type === "password"){
+        pass.type = "text";
+    }else{
+        pass.type = "password";
+    }
+
+}
+
+</script>
