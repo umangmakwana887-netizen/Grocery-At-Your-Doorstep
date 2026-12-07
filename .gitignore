@@ -1,0 +1,24 @@
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# Local database (the live server will have its own)
+db.sqlite3
+
+# Collected static files (created by collectstatic on the server)
+staticfiles/
+
+# Editor settings
+.vscode/
+.idea/
+
+# Windows junk
+Thumbs.db
