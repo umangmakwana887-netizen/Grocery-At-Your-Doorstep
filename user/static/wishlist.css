@@ -169,7 +169,43 @@ nav {
 .empty {
     font-size: 15px;
     color: #888;
-    grid-column: span 3;
+    grid-column: 1 / -1;
     text-align: center;
     padding: 40px 0;
+}
+
+/* ===== RESPONSIVE: NAVBAR (logo on top, links in one row below) ===== */
+@media (max-width: 700px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 28px;
+    }
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+    }
+    .nav-links a {
+        font-size: 12px;
+        letter-spacing: 0.2px;
+        padding: 6px 2px;
+    }
+}
+@media (max-width: 380px) {
+    .nav-links a { font-size: 11px; letter-spacing: 0; }
+}
+
+@media (max-width: 700px) {
+    body { padding: 12px; }
+    .cart-wrapper { padding: 20px 4px 40px; }
+    .cart-header h1 { font-size: 20px; }
+    .cart-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .product-card { padding: 12px; }
+    .product-card img { height: 120px; }
+    .add-btn, .remove-btn { padding: 10px 0; }
+}
+@media (max-width: 340px) {
+    .cart-grid { grid-template-columns: 1fr; }
 }

@@ -117,3 +117,34 @@ nav {
     color: green;
     margin: 4px 0;
 }
+
+/* ===== RESPONSIVE: NAVBAR (logo on top, links in one row below) ===== */
+@media (max-width: 700px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 14px;
+        
+    }
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+    }
+    .nav-links a {
+        font-size: 12px;
+        letter-spacing: 0.2px;
+        padding: 6px 2px;
+    }
+}
+@media (max-width: 380px) {
+    .nav-links a { font-size: 11px; letter-spacing: 0; }
+}
+
+@media (max-width: 700px) {
+    .wrapper { padding: 20px 14px 40px; }
+    .page-header h1 { font-size: 20px; }
+    .order-card { padding: 14px; }
+    .order-top { flex-wrap: wrap; gap: 6px; }
+    .item-name { overflow-wrap: anywhere; }
+}

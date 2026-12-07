@@ -144,3 +144,39 @@ nav {
     background: #2e7d32;
     color: #fff;
 }
+
+/* ===== RESPONSIVE: NAVBAR (logo on top, links in one row below) ===== */
+@media (max-width: 700px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 28px;
+    }
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+    }
+    .nav-links a {
+        font-size: 12px;
+        letter-spacing: 0.2px;
+        padding: 6px 2px;
+    }
+}
+@media (max-width: 380px) {
+    .nav-links a { font-size: 11px; letter-spacing: 0; }
+}
+
+@media (max-width: 900px) {
+    .category-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 700px) {
+    .page-header { padding: 20px 4px 6px; }
+    .category-grid { padding: 14px 4px 28px; gap: 12px; }
+    .back-btn { margin: 0 4px 28px; }
+}
+@media (max-width: 600px) {
+    .category-grid { grid-template-columns: repeat(2, 1fr); }
+    .cat-card { padding: 16px 10px; }
+}

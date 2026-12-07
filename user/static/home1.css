@@ -157,34 +157,40 @@ body {
 }
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 640px) {
-  body {
-    padding: 10px 12px;
-  }
-
-  .navbar {
-  background: var(--cream);
-  border-radius: 50px;
-  padding: 14px 28px;   /* slightly bigger */
-  margin-bottom: 26px;  /* more gap from cards */
+@media (max-width: 900px) {
+  body { padding: 20px 24px; }
+  .grid-container { grid-template-rows: 240px 180px; }
 }
 
-  .logo {
-    height: 30px;
+@media (max-width: 640px) {
+  body { padding: 10px 12px; }
+
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 28px;
+    margin-bottom: 14px;
   }
 
   .nav-links {
-    gap: 14px;
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
   }
 
   .nav-links a {
-    font-size: 0.62rem;
-    letter-spacing: 0.8px;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+    padding: 6px 2px;
   }
+
+  .nav-links .user-icon { padding: 0; }
 
   .grid-container {
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(4, 200px);
+    grid-template-rows: repeat(4, 180px);
+    gap: 12px;
   }
 
   .best-deals,
@@ -194,6 +200,10 @@ body {
     grid-column: 1;
     grid-row: auto;
   }
+}
+
+@media (max-width: 380px) {
+  .nav-links a { font-size: 11px; letter-spacing: 0; }
 }
 
     footer {

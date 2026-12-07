@@ -1,3 +1,5 @@
+*, *::before, *::after { box-sizing: border-box; }
+
 /* User Details Page Styling */
 body {
     background-color: #E5E8DD; /* Grocery theme background */
@@ -7,6 +9,7 @@ body {
     align-items: center;
     min-height: 100vh;
     margin: 0;
+    padding: 16px;
 }
 
 .details-card {
@@ -76,4 +79,12 @@ b {
 
 .delete:hover {
     background-color: #cc0000;
+}
+
+/* ===== RESPONSIVE ===== */
+p { overflow-wrap: anywhere; }
+.btn { min-height: 44px; }
+@media (max-width: 400px) {
+    .details-card { padding: 22px 16px; }
+    b { display: block; width: auto; margin-bottom: 2px; }
 }
